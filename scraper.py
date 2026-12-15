@@ -17,7 +17,6 @@ HEADERS = {
     "User-Agent": "RadarCoelhoNetoBot/1.0 (Portal Independente de Transparencia Legislativa)"
 }
 
-# Lista oficial dos 13 vereadores mapeados no portal de Coelho Neto (Legislatura 2025-2028)
 VEREADORES_OFICIAIS = [
     {"id": "cristiane-santos", "nome": "Cristiane Santos", "cargo": "Vereadora", "aliases": ["CRISTIANE SANTOS", "CRISTIANE"]},
     {"id": "estefane-internet", "nome": "Estefane da Internet", "cargo": "Vereadora", "aliases": ["ESTEFANE DA INTERNET", "ESTEFANE"]},
@@ -51,7 +50,6 @@ CATEGORIAS_KEYWORDS = {
 
 
 def baixar_imagem_local(v_id: str, url_img: str) -> str:
-    """Baixa a imagem oficial para a pasta local fotos/ evitando bloqueios de hotlink."""
     os.makedirs(FOTOS_DIR, exist_ok=True)
     try:
         resp = requests.get(url_img, headers=HEADERS, timeout=15)
@@ -68,12 +66,11 @@ def baixar_imagem_local(v_id: str, url_img: str) -> str:
         return url_img
 
 
-def coletar_fotos_vereadores(soup_home: BeautifulSoup) -> dict:
-    """Acessa a página individual de cada vereador no menu do portal, baixa e mapeia a foto oficial."""
+def mapear_perfis_e_fotos_vereadores(soup_home: BeautifulSoup) -> tuple[dict, dict]:
+    """Mapeia a URL da página oficial de cada vereador e baixa a foto correspondente."""
     fotos = {}
     links_vereadores = {}
 
-    # 1. Mapeia os links individuais de cada vereador na página inicial
     for a in soup_home.find_all("a", href=True):
         texto_link = a.get_text(strip=True).upper()
         href = urljoin(BASE_URL, a["href"])
@@ -82,12 +79,10 @@ def coletar_fotos_vereadores(soup_home: BeautifulSoup) -> dict:
                 if "cmcoelhoneto.ma.gov.br" in href and href.rstrip("/") != BASE_URL.rstrip("/"):
                     links_vereadores[v["id"]] = href
 
-    # 2. Acessa cada página individual e busca a foto principal do parlamentar
     for v_id, url_perfil in links_vereadores.items():
         try:
             resp = requests.get(url_perfil, headers=HEADERS, timeout=15)
             soup_perfil = BeautifulSoup(resp.text, "html.parser")
-
             conteudo = soup_perfil.find(["article", "main"]) or soup_perfil
             for img in conteudo.find_all("img", src=True):
                 src = urljoin(BASE_URL, img["src"])
@@ -100,18 +95,18 @@ def coletar_fotos_vereadores(soup_home: BeautifulSoup) -> dict:
         except Exception as e:
             print(f"[AVISO] Erro ao buscar foto em {url_perfil}: {e}")
 
-    return fotos
+    return links_vereadores, fotos
 
 
-def classificar_tipo_proposicao(texto: str) -> str:
+def classificar_tipo_proposicao(texto: str, secao_origem: str = "") -> str:
     t = texto.lower()
     if any(p in t for p in ["moção de aplauso", "moção de pesar", "título de cidadão", "comenda", "parabeniza"]):
         return "homenagem"
-    if any(p in t for p in ["projeto de lei", "pl nº", "institui", "dispõe sobre a criação", "obriga"]):
+    if any(p in t for p in ["projeto de lei", "pl nº", "institui", "dispõe sobre a criação", "obriga"]) or "projetos de lei" in secao_origem.lower():
         return "lei"
     if any(p in t for p in ["requerimento", "solicita informações", "convocação", "prestação de contas"]):
         return "cobranca"
-    if any(p in t for p in ["indicação", "indica ao poder executivo", "solicita ao prefeito", "providências"]):
+    if any(p in t for p in ["indicação", "indica ao poder executivo", "solicita ao prefeito", "providências"]) or "indicações" in secao_origem.lower():
         return "bairro"
     return "outros"
 
@@ -133,6 +128,8 @@ def detectar_bairro(texto: str) -> str:
 
 def detectar_autor(texto: str) -> str:
     t_upper = texto.upper()
+    if "EXECUTIVO" in t_upper or "PREFEITO" in t_upper:
+        return "Poder Executivo"
     for v in VEREADORES_OFICIAIS:
         for alias in v["aliases"]:
             if alias in t_upper:
@@ -140,28 +137,10 @@ def detectar_autor(texto: str) -> str:
     return "Mesa Diretora / Coletivo"
 
 
-def extrair_texto_pdf(url_pdf: str) -> str:
-    try:
-        resp = requests.get(url_pdf, headers=HEADERS, timeout=20)
-        resp.raise_for_status()
-        texto_completo = []
-        with pdfplumber.open(io.BytesIO(resp.content)) as pdf:
-            for page in pdf.pages[:15]:
-                txt = page.extract_text()
-                if txt:
-                    texto_completo.append(txt)
-        return "\n".join(texto_completo)
-    except Exception as e:
-        print(f"[ERRO PDF] {url_pdf}: {e}")
-        return ""
-
-
 def mapear_links_transparencia() -> dict:
-    """Coleta os links das seções legislativas no portal da transparência."""
     resp = requests.get(TRANSPARENCIA_URL, headers=HEADERS, timeout=15)
     soup = BeautifulSoup(resp.text, "html.parser")
     rotas = {}
-
     alvos = [
         "Indicações Legislativas",
         "Projetos de Lei",
@@ -170,74 +149,87 @@ def mapear_links_transparencia() -> dict:
         "Atas das Sessões",
         "Folha de Pagamentos"
     ]
-
     for a in soup.find_all("a", href=True):
         titulo = a.get_text(strip=True)
         for alvo in alvos:
             if alvo.lower() in titulo.lower():
                 rotas[alvo] = urljoin(BASE_URL, a["href"])
-
     return rotas
+
+
+def extrair_linhas_tabela_portal(soup: BeautifulSoup, secao: str) -> list:
+    """Lê as tabelas do portal (Descrição | Data | Vereador | Ano | Mês | Gestão | Download)."""
+    itens = []
+    for tr in soup.find_all("tr"):
+        cols = tr.find_all("td")
+        if len(cols) < 2:
+            continue
+
+        descricao = cols[0].get_text(" ", strip=True)
+        if not descricao or descricao.lower() == "descrição":
+            continue
+
+        data_str = cols[1].get_text(strip=True) if len(cols) > 1 else ""
+        vereador_col = cols[2].get_text(strip=True) if len(cols) > 2 else ""
+
+        link_download = ""
+        for a in tr.find_all("a", href=True):
+            href = urljoin(BASE_URL, a["href"])
+            if href.lower().endswith(".pdf") or "download" in a.get_text(strip=True).lower():
+                link_download = href
+                break
+
+        texto_completo = f"{descricao} {vereador_col}"
+        autor = detectar_autor(vereador_col) if vereador_col else detectar_autor(descricao)
+
+        itens.append({
+            "titulo": descricao,
+            "data": data_str or datetime.now().strftime("%d/%m/%Y"),
+            "autor": autor,
+            "tipo": classificar_tipo_proposicao(texto_completo, secao),
+            "tema": detectar_tema(texto_completo),
+            "bairro": detectar_bairro(texto_completo),
+            "url_oficial": link_download or BASE_URL
+        })
+
+    return itens
 
 
 def executar_coleta():
     print("Iniciando coleta de dados da Câmara de Coelho Neto...")
     os.makedirs(FOTOS_DIR, exist_ok=True)
-    gitkeep_path = os.path.join(FOTOS_DIR, ".gitkeep")
-    if not os.path.exists(gitkeep_path):
-        open(gitkeep_path, "a").close()
 
-    # Coleta fotos oficiais nas páginas individuais dos vereadores
+    links_vereadores = {}
     fotos_vereadores = {}
     try:
         resp_home = requests.get(BASE_URL, headers=HEADERS, timeout=15)
         soup_home = BeautifulSoup(resp_home.text, "html.parser")
-        fotos_vereadores = coletar_fotos_vereadores(soup_home)
-        print(f"Fotos mapeadas e salvas: {len(fotos_vereadores)} de {len(VEREADORES_OFICIAIS)}")
+        links_vereadores, fotos_vereadores = mapear_perfis_e_fotos_vereadores(soup_home)
+        print(f"Perfis mapeados: {len(links_vereadores)} | Fotos salvas: {len(fotos_vereadores)}")
     except Exception as e:
-        print(f"[AVISO] Não foi possível extrair fotos dos vereadores: {e}")
+        print(f"[AVISO] Erro ao mapear perfis da home: {e}")
 
     rotas = mapear_links_transparencia()
-    print("Rotas encontradas:", rotas)
-
     propostas_coletadas = []
 
     for secao in ["Indicações Legislativas", "Projetos de Lei"]:
         url_secao = rotas.get(secao)
         if not url_secao:
             continue
-
         try:
             resp = requests.get(url_secao, headers=HEADERS, timeout=15)
             soup = BeautifulSoup(resp.text, "html.parser")
+            itens_tabela = extrair_linhas_tabela_portal(soup, secao)
+            propostas_coletadas.extend(itens_tabela)
+            print(f"Seção '{secao}': {len(itens_tabela)} itens extraídos da tabela.")
         except Exception as e:
             print(f"[ERRO SEÇÃO] {secao}: {e}")
-            continue
-
-        for link in soup.find_all("a", href=True):
-            href = urljoin(BASE_URL, link["href"])
-            titulo = link.get_text(strip=True)
-
-            if href.lower().endswith(".pdf") and len(titulo) > 5:
-                print(f"Lendo documento: {titulo}")
-                conteudo = extrair_texto_pdf(href)
-                texto_analise = f"{titulo}\n{conteudo[:2000]}"
-
-                propostas_coletadas.append({
-                    "titulo": titulo,
-                    "autor": detectar_autor(texto_analise),
-                    "tipo": classificar_tipo_proposicao(texto_analise),
-                    "tema": detectar_tema(texto_analise),
-                    "bairro": detectar_bairro(texto_analise),
-                    "url_oficial": href,
-                    "data_coleta": datetime.now().strftime("%Y-%m-%d")
-                })
-                time.sleep(0.5)
 
     vereadores_enriquecidos = []
     for v in VEREADORES_OFICIAIS:
         item = dict(v)
         item["foto"] = fotos_vereadores.get(v["id"], "")
+        item["url_oficial"] = links_vereadores.get(v["id"], f"{BASE_URL}/vereadores/")
         vereadores_enriquecidos.append(item)
 
     resultado = {
