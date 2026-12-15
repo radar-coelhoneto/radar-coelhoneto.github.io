@@ -1,5 +1,5 @@
 {
-  "ultima_atualizacao": "15/12/2026 às 11:19",
+  "ultima_atualizacao": "15/12/2026 às 18:11",
   "fonte": "https://cmcoelhoneto.ma.gov.br",
   "rotas_mapeadas": {
     "Folha de Pagamentos": "https://cmcoelhoneto.ma.gov.br/transparencia/relacao-dos-servidores/"
@@ -13,7 +13,8 @@
         "CRISTIANE SANTOS",
         "CRISTIANE"
       ],
-      "foto": "fotos/cristiane-santos.png"
+      "foto": "fotos/cristiane-santos.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/cristiane-santos-2/"
     },
     {
       "id": "estefane-internet",
@@ -23,7 +24,8 @@
         "ESTEFANE DA INTERNET",
         "ESTEFANE"
       ],
-      "foto": "fotos/estefane-internet.png"
+      "foto": "fotos/estefane-internet.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/6593-2/"
     },
     {
       "id": "ivonete-brito",
@@ -33,7 +35,8 @@
         "IVONETE BRITO",
         "IVONETE"
       ],
-      "foto": "fotos/ivonete-brito.png"
+      "foto": "fotos/ivonete-brito.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/ivonete-brito/"
     },
     {
       "id": "junior-santos",
@@ -43,7 +46,8 @@
         "JÚNIOR SANTOS",
         "JUNIOR SANTOS"
       ],
-      "foto": "fotos/junior-santos.png"
+      "foto": "fotos/junior-santos.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/6569-2/"
     },
     {
       "id": "josyelton-aguiar",
@@ -53,7 +57,8 @@
         "JOSYELTON AGUIAR",
         "JOSYELTON"
       ],
-      "foto": "fotos/josyelton-aguiar.png"
+      "foto": "fotos/josyelton-aguiar.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/josyelton-aguiar-ribeiro/"
     },
     {
       "id": "marcos-tourinho",
@@ -62,7 +67,8 @@
       "aliases": [
         "MARCOS TOURINHO"
       ],
-      "foto": "fotos/marcos-tourinho.png"
+      "foto": "fotos/marcos-tourinho.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/marcos-tourinho/"
     },
     {
       "id": "nailson-silva",
@@ -72,7 +78,8 @@
         "NAILSON SILVA",
         "NAILSON"
       ],
-      "foto": "fotos/nailson-silva.png"
+      "foto": "fotos/nailson-silva.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/nailson-da-penha-silva/"
     },
     {
       "id": "paulo-cigano",
@@ -81,7 +88,8 @@
       "aliases": [
         "PAULO CIGANO"
       ],
-      "foto": "fotos/paulo-cigano.png"
+      "foto": "fotos/paulo-cigano.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/paulo-beto-gomes-benicio/"
     },
     {
       "id": "rafael-cruz",
@@ -90,7 +98,8 @@
       "aliases": [
         "RAFAEL CRUZ"
       ],
-      "foto": "fotos/rafael-cruz.png"
+      "foto": "fotos/rafael-cruz.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/rafael-oliveira-cruz/"
     },
     {
       "id": "ricardo-chaves",
@@ -100,7 +109,8 @@
         "DR. RICARDO CHAVES",
         "RICARDO CHAVES"
       ],
-      "foto": "fotos/ricardo-chaves.png"
+      "foto": "fotos/ricardo-chaves.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/ricardo-augusto-vieira-chaves/"
     },
     {
       "id": "samuel-aragao",
@@ -110,7 +120,8 @@
         "SAMUEL ARAGÃO",
         "SAMUEL ARAGAO"
       ],
-      "foto": "fotos/samuel-aragao.png"
+      "foto": "fotos/samuel-aragao.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/samuel-aragao/"
     },
     {
       "id": "val-filho",
@@ -120,7 +131,8 @@
         "DR. VAL FILHO",
         "VAL FILHO"
       ],
-      "foto": "fotos/val-filho.png"
+      "foto": "fotos/val-filho.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/val-filho/"
     },
     {
       "id": "william-w3",
@@ -130,7 +142,8 @@
         "WILLIAM W3",
         "WILLIAM"
       ],
-      "foto": "fotos/william-w3.png"
+      "foto": "fotos/william-w3.png",
+      "url_oficial": "https://cmcoelhoneto.ma.gov.br/vereadores/william/"
     }
   ],
   "total_propostas": 0,
