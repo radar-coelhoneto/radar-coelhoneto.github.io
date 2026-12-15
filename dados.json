@@ -1,0 +1,138 @@
+{
+  "ultima_atualizacao": "15/12/2026 às 11:19",
+  "fonte": "https://cmcoelhoneto.ma.gov.br",
+  "rotas_mapeadas": {
+    "Folha de Pagamentos": "https://cmcoelhoneto.ma.gov.br/transparencia/relacao-dos-servidores/"
+  },
+  "vereadores": [
+    {
+      "id": "cristiane-santos",
+      "nome": "Cristiane Santos",
+      "cargo": "Vereadora",
+      "aliases": [
+        "CRISTIANE SANTOS",
+        "CRISTIANE"
+      ],
+      "foto": "fotos/cristiane-santos.png"
+    },
+    {
+      "id": "estefane-internet",
+      "nome": "Estefane da Internet",
+      "cargo": "Vereadora",
+      "aliases": [
+        "ESTEFANE DA INTERNET",
+        "ESTEFANE"
+      ],
+      "foto": "fotos/estefane-internet.png"
+    },
+    {
+      "id": "ivonete-brito",
+      "nome": "Ivonete Brito",
+      "cargo": "Procuradora da Mulher",
+      "aliases": [
+        "IVONETE BRITO",
+        "IVONETE"
+      ],
+      "foto": "fotos/ivonete-brito.png"
+    },
+    {
+      "id": "junior-santos",
+      "nome": "Júnior Santos",
+      "cargo": "Presidente da Câmara",
+      "aliases": [
+        "JÚNIOR SANTOS",
+        "JUNIOR SANTOS"
+      ],
+      "foto": "fotos/junior-santos.png"
+    },
+    {
+      "id": "josyelton-aguiar",
+      "nome": "Josyelton Aguiar",
+      "cargo": "Vereador",
+      "aliases": [
+        "JOSYELTON AGUIAR",
+        "JOSYELTON"
+      ],
+      "foto": "fotos/josyelton-aguiar.png"
+    },
+    {
+      "id": "marcos-tourinho",
+      "nome": "Marcos Tourinho",
+      "cargo": "Vereador",
+      "aliases": [
+        "MARCOS TOURINHO"
+      ],
+      "foto": "fotos/marcos-tourinho.png"
+    },
+    {
+      "id": "nailson-silva",
+      "nome": "Nailson Silva",
+      "cargo": "Ouvidor",
+      "aliases": [
+        "NAILSON SILVA",
+        "NAILSON"
+      ],
+      "foto": "fotos/nailson-silva.png"
+    },
+    {
+      "id": "paulo-cigano",
+      "nome": "Paulo Cigano",
+      "cargo": "Vereador",
+      "aliases": [
+        "PAULO CIGANO"
+      ],
+      "foto": "fotos/paulo-cigano.png"
+    },
+    {
+      "id": "rafael-cruz",
+      "nome": "Rafael Cruz",
+      "cargo": "Corregedor",
+      "aliases": [
+        "RAFAEL CRUZ"
+      ],
+      "foto": "fotos/rafael-cruz.png"
+    },
+    {
+      "id": "ricardo-chaves",
+      "nome": "Dr. Ricardo Chaves",
+      "cargo": "Vereador",
+      "aliases": [
+        "DR. RICARDO CHAVES",
+        "RICARDO CHAVES"
+      ],
+      "foto": "fotos/ricardo-chaves.png"
+    },
+    {
+      "id": "samuel-aragao",
+      "nome": "Samuel Aragão",
+      "cargo": "Vereador",
+      "aliases": [
+        "SAMUEL ARAGÃO",
+        "SAMUEL ARAGAO"
+      ],
+      "foto": "fotos/samuel-aragao.png"
+    },
+    {
+      "id": "val-filho",
+      "nome": "Dr. Val Filho",
+      "cargo": "Vereador",
+      "aliases": [
+        "DR. VAL FILHO",
+        "VAL FILHO"
+      ],
+      "foto": "fotos/val-filho.png"
+    },
+    {
+      "id": "william-w3",
+      "nome": "William W3",
+      "cargo": "Vereador",
+      "aliases": [
+        "WILLIAM W3",
+        "WILLIAM"
+      ],
+      "foto": "fotos/william-w3.png"
+    }
+  ],
+  "total_propostas": 0,
+  "propostas": []
+}
